@@ -200,7 +200,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: s
 }
 @media (max-width: 1024px) {
   .hero .wrap { grid-template-columns: 1fr; padding-top: 44px; padding-bottom: 44px; }
-  .gate { max-width: 560px; }
+  .gate { max-width: none; }
 }
 @media (max-width: 720px) {
   nav.menu { display: none; }
@@ -255,7 +255,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: s
       <ul>
         <li><b>回覆由 AI 自動產生，僅供參考</b>；正式規定以各主辦單位公告為準。</li>
         <li><b>請勿輸入個人資料、機密或尚未公開的研究內容。</b></li>
-        <li><b>目前未啟用個人帳號</b>，所有使用者共用同一份對話清單，你的對話其他人也看得到。</li>
+        <li><b>目前未啟用個人帳號</b>，所有使用者共用同一份對話清單，你的對話與上傳的檔案其他人也看得到。</li>
       </ul>
       <label class="check"><input type="checkbox" id="agree" data-agree> <span>我已閱讀並同意<a href="#terms">使用規範</a></span></label>
       <label class="check minor"><input type="checkbox" id="remember"> <span>30 天內不再顯示這一頁</span></label>
@@ -267,7 +267,6 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: s
 
 <section class="block" id="contact">
   <div class="wrap">
-    <div class="kicker">聯絡我們</div>
     <h2>聯絡我們</h2>
     <div class="contact">
       <div class="card">
@@ -305,12 +304,12 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: s
       <li><b>回覆由 AI 自動產生，僅供參考。</b>內容可能有錯誤、遺漏或已經過時；正式規定與權利義務，以各主辦單位公告及規章原文為準。</li>
       <li><b>不能取代專業判斷。</b>回覆不是行政決定、法律意見、專利可專利性鑑定或醫療建議；涉及權益的事項，請洽主辦單位或專業人員確認。</li>
       <li><b>請勿輸入個人資料與機密。</b>包括身分證字號、病歷、聯絡方式等個人資料，以及機密公文、合約內容與尚未公開的研究成果。</li>
-      <li><b>目前未啟用個人帳號。</b>試營運期間所有使用者共用同一份對話清單，你的對話其他人也看得到；用完請刪除不需要保留的對話。</li>
+      <li><b>目前未啟用個人帳號。</b>試營運期間所有使用者共用同一份對話清單，你的對話與上傳的檔案其他人也看得到；用完請刪除不需要保留的對話。</li>
       <!-- 老師 2026-10-03：保存與刪除的說明先不顯示。要恢復時把下一行的註解拿掉：
       <li><b>對話與檔案保存在院內伺服器。</b>系統管理員因維運需要可以檢視；目前不會自動刪除，刪除對話也不會連帶刪除上傳的檔案。</li>
       -->
       <li><b>專利前案檢索會把關鍵字送到院外。</b>專利智多星查前案時，會把檢索關鍵字送到經濟部智慧財產局「全球專利檢索系統（GPSS）」；尚未公開的發明，請留意關鍵字本身也會透露技術方向。智財局對檢索量有每日上限，用完時當天的前案檢索會暫停。</li>
-      <li><b>網頁搜尋預設關閉。</b>只有你自己開啟「🌐 網頁搜尋」的那一則，才會把該則問題文字送到搜尋引擎；院內文件、知識庫與對話紀錄不會上傳。</li>
+      <li><b>網頁搜尋預設關閉。</b>你自己打開「🌐 網頁搜尋」之後，這則對話的每一題都會把搜尋字送到 Yahoo 搜尋；搜尋字可能含有前面講過的內容，上傳的檔案與知識庫不會送出。用完請關掉。</li>
       <li><b>知識庫內容的著作權屬原權利人。</b>知識庫收錄院內公開文件，以及公開或已取得授權的外部資料，請勿擅自大量轉載。</li>
       <li><b>服務可能短暫中斷。</b>系統維護、更新或同時使用的人多時，可能需要等待或暫時無法使用。</li>
       <li><b>責任範圍。</b>回覆內容如有錯誤，開發單位概不負責；發現錯誤歡迎來信告知，我們會盡快修正。</li>
@@ -330,8 +329,8 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: s
   // 這一頁放在兩個地方：智多星主機上的 /static/portal/（同一個網站，按鈕用相對路徑），以及 GitHub Pages
   // （https://ying-ying11.github.io/NHRI_chat_page/）。放在別的網站或直接開檔時，按鈕要連回院內主機，網址再帶
   // nhri_agreed（1＝這次、30＝30 天）：院內主機的轉址程式看到它就記下「已同意」，不會再擋一次（scripts/apply_portal.py）。
-  // 2026-10-15 起正式主機是 Linux（z9-7950x）；原本的 Windows 主機 10.71.11.51 已停用。
-  var APP_BASE = 'http://10.71.10.131:8080';
+  // 2026-11-23 起正式主機是 RTX PRO 6000 工作站；換主機時這裡要跟著改，改完重跑 apply_portal.py 並重新發布到 GitHub Pages。
+  var APP_BASE = 'http://10.71.10.85:8080';
   var onApp = /^https?:$/.test(location.protocol) && location.pathname.indexOf('/static/portal/') === 0;
   var boxes = [].slice.call(document.querySelectorAll('[data-agree]'));
   var remember = document.getElementById('remember');
@@ -382,6 +381,8 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: s
     try {
       var u = new URL(url);
       u.searchParams.set('nhri_agreed', remember && remember.checked ? '30' : '1');
+      // 每天換一個網址：之前開過智多星的瀏覽器可能還留著舊版首頁，網址不同就會重新抓（轉址程式會把這兩個參數拿掉）
+      u.searchParams.set('nhri_v', new Date().toISOString().slice(0, 10).replace(/-/g, ''));
       return u.toString();
     } catch (e) { return url; }
   }
@@ -446,6 +447,12 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: s
       return;
     }
     remember30();
+    // 在智多星主機上：進去之前先把瀏覽器留著的首頁更新成最新版（最多等 1.5 秒，連不上也照樣進去）
+    if (e.ctrlKey || e.metaKey || e.shiftKey || !window.fetch) return;
+    e.preventDefault();
+    var go = function () { if (go.done) return; go.done = true; location.href = a.href; };
+    setTimeout(go, 1500);
+    try { fetch(a.href, { cache: 'reload', credentials: 'same-origin' }).then(go, go); } catch (err) { go(); }
   });
 })();
 </script>
